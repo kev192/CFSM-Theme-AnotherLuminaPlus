@@ -22,6 +22,7 @@ import {
   useHomeNodeSummaries,
   useNodeOnlineSummaries,
   useNodeStoreStatus,
+  useSysConfigFlags,
 } from "@/hooks/useNode";
 import { useHomepagePingOverview } from "@/hooks/usePingOverview";
 import { usePublicConfig } from "@/hooks/usePublicConfig";
@@ -290,6 +291,8 @@ function HomeOverviewCards({
     overview.totalNodes > 0 ? (overview.onlineNodes / overview.totalNodes) * 100 : 0;
 
   const { isPriceVisible } = usePriceVisibility();
+  // 主程序后台「显示到期时间」关掉时，问候语里的「临期提醒」也一并隐藏。
+  const { showExpire } = useSysConfigFlags();
   const renderAssetValue = () => {
     if (!isPriceVisible) return t("保密");
     if (!costSummary) return costLoading ? t("计算中") : "—";
@@ -340,7 +343,7 @@ function HomeOverviewCards({
     overview.totalNodes,
     overview.onlineNodes,
     overview.offlineNodes,
-    renewalCount,
+    showExpire ? renewalCount : 0,
   );
 
   return (

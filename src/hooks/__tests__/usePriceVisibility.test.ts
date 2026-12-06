@@ -31,4 +31,13 @@ describe("resolvePriceVisibility", () => {
     expect(resolvePriceVisibility(true, false, "hidden") ? rawPrice : null).toBeNull();
     expect(resolvePriceVisibility(false, true, null) ? rawPrice : null).toBe(rawPrice);
   });
+
+  it("hides prices for everyone (including the owner) when the backend show_price flag is off", () => {
+    // 主程序后台「显示价格」关掉：连站长也看不到，压过登录态、公开开关和临时覆盖。
+    expect(resolvePriceVisibility(true, true, null, false)).toBe(false);
+    expect(resolvePriceVisibility(true, false, "visible", false)).toBe(false);
+    expect(resolvePriceVisibility(false, true, null, false)).toBe(false);
+    // 默认 show_price=true 时行为不变。
+    expect(resolvePriceVisibility(true, true, null)).toBe(true);
+  });
 });

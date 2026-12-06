@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useLang } from "@/i18n";
 import { useHourlyClock, useMinuteClock } from "@/hooks/useClock";
-import { useNodeCardSnapshots, useShowThreeNetDetails } from "@/hooks/useNode";
+import { useNodeCardSnapshots, useShowThreeNetDetails, useSysConfigFlags } from "@/hooks/useNode";
 import {
   buildPingBuckets,
   useNodeMultiPingTaskIds,
@@ -72,6 +72,8 @@ export function useNodeCardModel(
     pingLossColors,
   } = useThemeSettings();
   const { isPriceVisible } = usePriceVisibility();
+  // 主程序后台「显示选项」里的全局开关：show_expire 关掉时隐藏到期时间（对所有人含站长）。
+  const { showExpire } = useSysConfigFlags();
   // 后端关掉「输出首页详细 ping/loss」时那三条线一条数据都没有，直接回退单线路，
   // 免得画出三条空线（口径见 useShowThreeNetDetails）。
   const showThreeNetDetails = useShowThreeNetDetails();
@@ -207,7 +209,8 @@ export function useNodeCardModel(
       footerTags: fallbackFooterTags,
       compactFooterTags,
       subtitle: joinDisplayParts(subtitleParts),
-      expire: formatExpireDays(meta.expired_at, now),
+      // 主程序后台「显示到期时间」关掉时，到期字段置空（渲染层据此隐藏「到期」项）。
+      expire: showExpire ? formatExpireDays(meta.expired_at, now) : null,
       expireColor: getExpireTextColor(meta.expired_at, now),
       // 「卡片显示价格」只作用于大卡片（NodeCard 自己收敛）；小卡片等布局照旧显示，
       // 未填价格显示「免费」。
@@ -217,9 +220,10 @@ export function useNodeCardModel(
       renewalPrice: isPriceVisible ? formatRenewalPrice(meta) : null,
       osName: resolveOsInfo(meta.os).name,
       loadBaseline: meta.cpu_cores > 0 ? meta.cpu_cores : 4,
+      showExpire,
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps -- 里面的文案按界面语言生成，切语言要重算
-  }, [meta, now, showCardGroup, showCardPrice, isPriceVisible, lang]);
+  }, [meta, now, showCardGroup, showCardPrice, isPriceVisible, showExpire, lang]);
 
   // ping 派生的颜色只在 ping item 变化时才变。
   const pingModel = useMemo(

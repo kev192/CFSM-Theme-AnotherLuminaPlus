@@ -1247,8 +1247,9 @@ export function installDevMockApi() {
           return acc;
         }, {}),
         sysConfig: {
-          show_price: true,
-          show_expire: true,
+          // ?hideprice=1 / ?hideexpire=1 模拟主程序后台「显示价格」「显示到期时间」关闭的效果。
+          show_price: new URLSearchParams(window.location.search).get("hideprice") !== "1",
+          show_expire: new URLSearchParams(window.location.search).get("hideexpire") !== "1",
           show_tf: true,
           show_time: true,
           display_mode: "bar",

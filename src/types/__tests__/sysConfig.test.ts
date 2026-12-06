@@ -30,3 +30,22 @@ describe("sysConfig.show_three_net_details", () => {
     expect(parsed.sysConfig.show_three_net_details).toBe(false);
   });
 });
+
+describe("sysConfig.show_price / show_expire", () => {
+  it("defaults both to on for old backends", () => {
+    expect(SysConfigSchema.parse({}).show_price).toBe(true);
+    expect(SysConfigSchema.parse({}).show_expire).toBe(true);
+  });
+
+  it("reads the switches when the backend sends them", () => {
+    const parsed = SysConfigSchema.parse({ show_price: false, show_expire: false });
+    expect(parsed.show_price).toBe(false);
+    expect(parsed.show_expire).toBe(false);
+  });
+
+  it("survives a servers payload that omits sysConfig entirely", () => {
+    const parsed = ServersResponseSchema.parse({ servers: [] });
+    expect(parsed.sysConfig.show_price).toBe(true);
+    expect(parsed.sysConfig.show_expire).toBe(true);
+  });
+});

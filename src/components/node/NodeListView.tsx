@@ -290,7 +290,7 @@ const NodeRow = memo(function NodeRow({ uuid }: { uuid: string }) {
     t("网络延迟 {value}", { value: listPingStatus.ariaText }),
     node.online === true ? t("在线") : node.online === false ? t("离线") : t("状态未知"),
     t("运行 {value}", { value: `${uptime.value}${uptime.unit}` }),
-    t("到期 {value}", { value: `${expire.value}${expire.unit}` }),
+    ...(expire ? [t("到期 {value}", { value: `${expire.value}${expire.unit}` })] : []),
     t("查看详情"),
   ].join(t("，"));
 
@@ -403,7 +403,7 @@ const NodeRow = memo(function NodeRow({ uuid }: { uuid: string }) {
 
       <div className="node-list-cell col-life node-list-stack">
         <StackLine value={uptime.value} unit={uptime.unit} color="var(--progress-cpu)" />
-        <StackLine value={expire.value} unit={expire.unit} color={expireColor} />
+        {expire && <StackLine value={expire.value} unit={expire.unit} color={expireColor} />}
       </div>
     </Link>
   );

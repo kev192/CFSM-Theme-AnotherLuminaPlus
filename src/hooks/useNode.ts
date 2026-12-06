@@ -155,6 +155,27 @@ export function useShowThreeNetDetails(): boolean {
   return useSyncExternalStore(subscribeSysConfig, getSnapshot, getSnapshot);
 }
 
+/**
+ * 主程序后台「显示选项」里下发的全局开关：`show_price`（显示价格）、`show_expire`（显示到期时间）。
+ *
+ * 这两个开关是后端对所有访客（含站长）统一生效的最高优先级开关，关掉时主题应彻底隐藏对应信息，
+ * 压过主题自身的价格/资产可见性设置。老后端没有这些字段时默认 true（照常显示）。
+ */
+export function useSysConfigFlags(): { showPrice: boolean; showExpire: boolean } {
+  useEnsured();
+  const showPrice = useSyncExternalStore(
+    subscribeSysConfig,
+    useCallback(() => getSysConfigSnapshot().show_price, []),
+    useCallback(() => getSysConfigSnapshot().show_price, []),
+  );
+  const showExpire = useSyncExternalStore(
+    subscribeSysConfig,
+    useCallback(() => getSysConfigSnapshot().show_expire, []),
+    useCallback(() => getSysConfigSnapshot().show_expire, []),
+  );
+  return useMemo(() => ({ showPrice, showExpire }), [showPrice, showExpire]);
+}
+
 export function useNodeStoreStatus(enabled = true) {
   useEnsured(enabled);
   const subscribe = useCallback(

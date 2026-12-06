@@ -670,7 +670,7 @@ function NodeCardFooter({
   footerTags,
   renewalPrice,
 }: {
-  expire: DisplayStat;
+  expire: DisplayStat | null;
   expireColor: string;
   uptime: DisplayStat;
   footerTags: DisplayTag[];
@@ -733,13 +733,15 @@ function NodeCardFooter({
           unit={uptime.unit}
           color="var(--progress-cpu)"
         />
-        <FooterStat
-          icon={<Calendar size={13} strokeWidth={2} />}
-          label={t("到期")}
-          value={expire.value}
-          unit={expire.unit}
-          color={expireColor}
-        />
+        {expire && (
+          <FooterStat
+            icon={<Calendar size={13} strokeWidth={2} />}
+            label={t("到期")}
+            value={expire.value}
+            unit={expire.unit}
+            color={expireColor}
+          />
+        )}
       </div>
       {(footerTags.length > 0 || renewalPrice) && (
         <>

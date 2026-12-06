@@ -497,7 +497,7 @@ function CompactNodeInfoStrip({
   showTrafficTotal: boolean;
   showBilling: boolean;
   showConnections: boolean;
-  expire: CompactExpire;
+  expire: CompactExpire | null;
   expireColor: string;
   renewalPrice: string | null;
   isPriceVisible?: boolean;
@@ -561,11 +561,13 @@ function CompactNodeInfoStrip({
           label={t("费用到期")}
           color="var(--status-success)"
         >
-          <CompactInfoRow
-            icon={<Calendar size={12} strokeWidth={2.1} />}
-            value={formatCompactExpire(expire)}
-            color={expireColor}
-          />
+          {expire && (
+            <CompactInfoRow
+              icon={<Calendar size={12} strokeWidth={2.1} />}
+              value={formatCompactExpire(expire)}
+              color={expireColor}
+            />
+          )}
           {isPriceVisible ? (
             <CompactInfoRow
               icon={<CircleDollarSign size={12} strokeWidth={2.2} />}

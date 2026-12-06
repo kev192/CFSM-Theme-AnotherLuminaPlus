@@ -1,6 +1,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useThemeSettings } from "@/hooks/useThemeSettings";
+import { useSysConfigFlags } from "@/hooks/useNode";
 
 const PRICE_VISIBILITY_OVERRIDE_KEY = "komaritheme:price-visibility-override";
 
@@ -12,7 +13,10 @@ export function resolvePriceVisibility(
   loggedIn: boolean,
   showPriceForGuests: boolean,
   override: PriceVisibilityOverride,
+  showPrice = true,
 ): boolean {
+  // 主程序后台「显示价格」关掉时，对所有访客（含站长）彻底隐藏价格，压过其余所有设置。
+  if (!showPrice) return false;
   if (override === "hidden") return false;
   if (override === "visible") return loggedIn || showPriceForGuests;
 
@@ -68,6 +72,7 @@ export function usePriceVisibility() {
   const { data: me } = useAuth();
   const themeSettings = useThemeSettings();
   const override = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+  const { showPrice } = useSysConfigFlags();
 
   const loggedIn = Boolean(me?.logged_in);
 
@@ -75,6 +80,7 @@ export function usePriceVisibility() {
     loggedIn,
     themeSettings.showPriceForGuests,
     override,
+    showPrice,
   );
 
   const togglePriceVisibility = useCallback(() => {
