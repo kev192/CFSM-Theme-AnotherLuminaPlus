@@ -2,7 +2,8 @@ node_modules/
 dist/
 
 # 本地预览截图与临时脚本
-*.png
+/预览-*.png
+/首页预览.png
 scripts/shot-local.mjs
 
 *.log
