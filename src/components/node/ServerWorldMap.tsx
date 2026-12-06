@@ -94,6 +94,22 @@ function buildPlacedNodes(
       }
     }
 
+    // 机场代码匹配（codes 字段，如 sea/lax/hkg/sin）：用词边界避免短代码误匹配
+    // 例如 "Crunchbits SEA EPYC" 里的 SEA 应匹配西雅图，而不是被忽略后兜底到洛杉矶。
+    if (!matched) {
+      for (const item of WORLD_CITY_SEARCH) {
+        const hit = item.codes.some((c) => {
+          if (!c) return false;
+          const re = new RegExp(`(^|[^a-z0-9])${c.toLowerCase()}([^a-z0-9]|$)`, "i");
+          return re.test(haystack);
+        });
+        if (hit) {
+          matched = item;
+          break;
+        }
+      }
+    }
+
     // 兜底：国家代码映射
     if (!matched && countryCode) {
       const code = WORLD_COUNTRY_MAP[countryCode];

@@ -353,62 +353,6 @@ function HomeOverviewCards({
       {/* 左侧主要区域：问候语 + 6 宫格指标小卡片 */}
       <div className="mao-hero-main">
         <div className="mao-hero-header">
-          <div className="flex items-center justify-between gap-3 flex-wrap mb-2">
-            <div className="flex items-center gap-2">
-              <div className="mao-badge">
-                <Sparkles size={12} className="text-(--text-primary)" />
-                <span>{t("监控总览")}</span>
-              </div>
-              <span className={`mao-status-pill ${isAllHealthy ? "is-healthy" : "is-warning"}`}>
-                <span className="mao-status-dot" />
-                {isAllHealthy ? t("状态健康") : overview.totalNodes === 0 ? t("未连接") : t("存在离线 ({n})", { n: overview.offlineNodes })}
-              </span>
-              {bandwidthRating && (
-                <span
-                  className="overview-card-rating is-bandwidth-badge"
-                  data-rating-level={bandwidthRating.level}
-                  title={t("全站实时带宽评级: {label}", { label: t(bandwidthRating.label) })}
-                >
-                  <span className="mao-status-dot" />
-                  {t(bandwidthRating.label)}
-                </span>
-              )}
-            </div>
-
-            <div className="mao-cluster-mini-summary flex items-center gap-3 text-xs text-(--text-secondary) flex-wrap">
-              <div className="flex items-center gap-1.5">
-                <Activity size={13} className="text-(--text-primary)" />
-                <span className="font-bold text-sm text-(--text-primary)">
-                  {onlinePct.toFixed(0)}%
-                </span>
-                <span>{t("在线率")}</span>
-              </div>
-              <div className="mao-node-blocks is-compact" role="presentation">
-                {overview.totalNodes > 0 ? (
-                  Array.from({ length: overview.totalNodes }, (_, i) => {
-                    const isOnline = i < overview.onlineNodes;
-                    const isOffline = i >= overview.totalNodes - overview.offlineNodes;
-                    return (
-                      <span
-                        key={i}
-                        className={`mao-node-block ${isOnline ? "is-online" : isOffline ? "is-offline" : "is-unknown"}`}
-                        title={t("服务器 {n}: {status}", { n: i + 1, status: isOnline ? t("在线") : isOffline ? t("离线") : t("未知") })}
-                      />
-                    );
-                  })
-                ) : (
-                  <span className="mao-node-block is-unknown" />
-                )}
-              </div>
-              <span className="text-[11px] text-(--text-tertiary)">
-                {overview.onlineNodes}/{overview.totalNodes} {t("在线")}
-              </span>
-              <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-black/10 dark:border-white/10 text-[11px]">
-                <span className="text-(--traffic-up)">↑ {formatByteRateLabel(overview.netUp)}</span>
-                <span className="text-(--traffic-down)">↓ {formatByteRateLabel(overview.netDown)}</span>
-              </div>
-            </div>
-          </div>
           <h1 className="mao-hero-greeting flex items-center gap-1.5 flex-wrap">
             <span>{greetingInfo.greeting}{t("，")}</span>
             {isEditingName ? (
@@ -462,6 +406,64 @@ function HomeOverviewCards({
           <p className="mao-hero-subtitle">
             {greetingInfo.subtitle}
           </p>
+          <div className="flex items-center justify-between gap-3 flex-wrap mt-2">
+            <div className="flex items-center gap-2">
+              <div className="mao-badge">
+                <Sparkles size={12} className="text-(--text-primary)" />
+                <span>{t("监控总览")}</span>
+              </div>
+              <span className={`mao-status-pill ${isAllHealthy ? "is-healthy" : "is-warning"}`}>
+                <span className="mao-status-dot" />
+                {isAllHealthy ? t("状态健康") : overview.totalNodes === 0 ? t("未连接") : t("存在离线 ({n})", { n: overview.offlineNodes })}
+              </span>
+              {bandwidthRating && (
+                <span
+                  className="overview-card-rating is-bandwidth-badge"
+                  data-rating-level={bandwidthRating.level}
+                  title={t("全站实时带宽评级: {label}", { label: t(bandwidthRating.label) })}
+                >
+                  <span className="mao-status-dot" />
+                  {t(bandwidthRating.label)}
+                </span>
+              )}
+            </div>
+
+            <div className="mao-cluster-mini-summary flex flex-col gap-2 text-xs text-(--text-secondary) w-full">
+              <div className="flex items-center justify-between gap-3 flex-wrap">
+                <div className="flex items-center gap-1.5">
+                  <Activity size={13} className="text-(--text-primary)" />
+                  <span className="font-bold text-sm text-(--text-primary)">
+                    {onlinePct.toFixed(0)}%
+                  </span>
+                  <span>{t("在线率")}</span>
+                </div>
+                <div className="flex items-center gap-2 pl-2 border-l border-black/10 dark:border-white/10 text-[11px]">
+                  <span className="font-bold text-(--text-primary)">
+                    {overview.onlineNodes}/{overview.totalNodes} {t("在线")}
+                  </span>
+                  <span className="text-(--traffic-up)">↑ {formatByteRateLabel(overview.netUp)}</span>
+                  <span className="text-(--traffic-down)">↓ {formatByteRateLabel(overview.netDown)}</span>
+                </div>
+              </div>
+              <div className="mao-node-blocks is-compact" role="presentation">
+                {overview.totalNodes > 0 ? (
+                  Array.from({ length: overview.totalNodes }, (_, i) => {
+                    const isOnline = i < overview.onlineNodes;
+                    const isOffline = i >= overview.totalNodes - overview.offlineNodes;
+                    return (
+                      <span
+                        key={i}
+                        className={`mao-node-block ${isOnline ? "is-online" : isOffline ? "is-offline" : "is-unknown"}`}
+                        title={t("服务器 {n}: {status}", { n: i + 1, status: isOnline ? t("在线") : isOffline ? t("离线") : t("未知") })}
+                      />
+                    );
+                  })
+                ) : (
+                  <span className="mao-node-block is-unknown" />
+                )}
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* 指标卡片（最多 6 张，可在设置里逐张关掉）：data-cards 是实际张数，CSS 按张数排版，避免留空格 */}

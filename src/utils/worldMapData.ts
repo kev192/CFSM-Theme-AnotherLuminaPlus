@@ -72,6 +72,21 @@ export const WORLD_CITIES: Record<string, WorldCity> = {
   MEL: { code: 'MEL', x: 1152, y: 520, lon: 144.9631, lat: -37.8136, name: '墨尔本', country: '澳大利亚' },
   AKL: { code: 'AKL', x: 1248, y: 518, lon: 174.7633, lat: -36.8485, name: '奥克兰', country: '新西兰' },
   JNB: { code: 'JNB', x: 730, y: 486, lon: 28.0473, lat: -26.2041, name: '约翰内斯堡', country: '南非' },
+  // 以下城市在 WORLD_CITY_SEARCH 里有匹配规则但之前缺坐标，导致匹配后被跳过不显示
+  SIN: { code: 'SIN', x: 1000, y: 346, lon: 103.8198, lat: 1.3521, name: '新加坡', country: '新加坡' },
+  OSL: { code: 'OSL', x: 672, y: 100, lon: 10.7522, lat: 59.9139, name: '奥斯陆', country: '挪威' },
+  BKK: { code: 'BKK', x: 985, y: 296, lon: 100.5018, lat: 13.7563, name: '曼谷', country: '泰国' },
+  BOM: { code: 'BOM', x: 874, y: 284, lon: 72.8777, lat: 19.076, name: '孟买', country: '印度' },
+  DEL: { code: 'DEL', x: 886, y: 246, lon: 77.1025, lat: 28.7041, name: '新德里', country: '印度' },
+  DXB: { code: 'DXB', x: 830, y: 252, lon: 55.2708, lat: 25.2048, name: '迪拜', country: '阿联酋' },
+  IAD: { code: 'IAD', x: 265, y: 186, lon: -77.4875, lat: 39.0438, name: '阿什本', country: '美国' },
+  MAD: { code: 'MAD', x: 620, y: 196, lon: -3.7038, lat: 40.4168, name: '马德里', country: '西班牙' },
+  MXP: { code: 'MXP', x: 665, y: 186, lon: 9.19, lat: 45.4642, name: '米兰', country: '意大利' },
+  NUE: { code: 'NUE', x: 675, y: 173, lon: 11.0775, lat: 49.4521, name: '纽伦堡', country: '德国' },
+  SOF: { code: 'SOF', x: 712, y: 190, lon: 23.3219, lat: 42.6977, name: '索菲亚', country: '保加利亚' },
+  VNO: { code: 'VNO', x: 715, y: 132, lon: 25.2797, lat: 54.6872, name: '维尔纽斯', country: '立陶宛' },
+  WAW: { code: 'WAW', x: 702, y: 146, lon: 21.0122, lat: 52.2297, name: '华沙', country: '波兰' },
+  RBA: { code: 'RBA', x: 585, y: 232, lon: -6.8498, lat: 34.0209, name: '拉巴特', country: '摩洛哥' },
 };
 
 export const WORLD_CITY_SEARCH: WorldCitySearch[] = [
