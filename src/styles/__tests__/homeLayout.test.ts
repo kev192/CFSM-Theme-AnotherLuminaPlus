@@ -1,0 +1,101 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+const homeCss = readFileSync(new URL("../home.css", import.meta.url), "utf8");
+const surfaceCss = readFileSync(new URL("../surface.css", import.meta.url), "utf8");
+const homeSource = readFileSync(new URL("../../pages/Home.tsx", import.meta.url), "utf8");
+const controlsSource = readFileSync(
+  new URL("../../components/shell/FloatingControls.tsx", import.meta.url),
+  "utf8",
+);
+const miniSource = readFileSync(
+  new URL("../../components/node/MiniNodeCard.tsx", import.meta.url),
+  "utf8",
+);
+const detailClickSource = readFileSync(
+  new URL("../../components/node/useNodeDetailClick.ts", import.meta.url),
+  "utf8",
+);
+const nodeGridSource = readFileSync(
+  new URL("../../components/node/NodeGrid.tsx", import.meta.url),
+  "utf8",
+);
+const appShellSource = readFileSync(
+  new URL("../../components/shell/AppShell.tsx", import.meta.url),
+  "utf8",
+);
+const routerSource = readFileSync(new URL("../../router.tsx", import.meta.url), "utf8");
+
+describe("home responsive layout contracts", () => {
+  it("uses an explicit expanded state through tablet widths without :has()", () => {
+    expect(homeCss).not.toContain(":has(");
+    expect(homeCss).toMatch(/@media \(max-width: 1023px\)[\s\S]*\.home-dashboard\.is-controls-expanded \.home-brand/);
+    expect(homeSource).toContain("onExpandedChange={setControlsExpanded}");
+  });
+
+  it("keeps both horizontal edges inside viewport safe areas", () => {
+    expect(surfaceCss).toContain("env(safe-area-inset-left, 0px)");
+    expect(surfaceCss).toContain("env(safe-area-inset-right, 0px)");
+    expect(surfaceCss).toMatch(/padding-left:\s*max\(var\(--app-gutter\)/);
+    expect(surfaceCss).toMatch(/padding-right:\s*max\(var\(--app-gutter\)/);
+  });
+
+  it("sizes mini columns from the grid's own width: 260px floor, at most 5 columns", () => {
+    const rule = homeCss.match(/\.node-grid-mini \{([^}]*)\}/)?.[1] ?? "";
+    expect(rule).toContain("auto-fill");
+    expect(rule).toContain("max(var(--mini-card-min-width, 260px), calc((100% - 4rem) / 5))");
+    // 只此一处：不再按视口断点改列数（断点没算面板内边距，会把卡片挤出面板）。
+    expect(homeCss.match(/\.node-grid-mini \{/g)).toHaveLength(1);
+  });
+
+  it("resets child panels on collapse and keeps home-only routing out of controls", () => {
+    expect(controlsSource).toContain("if (nextCollapsed) setColorsOpen(false)");
+    expect(controlsSource).not.toContain("useLocation");
+    expect(controlsSource).not.toContain("useSearchParams");
+    expect(controlsSource).not.toContain("usePublicConfig");
+  });
+
+  it("keeps mini cards observer-free and URL-encodes their detail route", () => {
+    expect(miniSource).not.toMatch(
+      /from\s+["']\.\/(?:MetricBar|LatencyBars|QualityBars|CanvasStrip)["']/,
+    );
+    expect(miniSource).not.toContain("<canvas");
+    // 详情路由统一由 nodeDetailPath 生成（几种卡片共用），编码在那里做。
+    expect(miniSource).toContain("nodeDetailPath(node.uuid)");
+    expect(detailClickSource).toContain("encodeURIComponent(uuid)");
+  });
+
+  it("does not render zero-value overview cards before the node store is hydrated", () => {
+    expect(nodeGridSource).toContain("hydrated: storeHydrated");
+    expect(nodeGridSource).toContain("!themeSettings.isReady || !storeHydrated");
+    expect(nodeGridSource.indexOf("!themeSettings.isReady || !storeHydrated")).toBeLessThan(
+      nodeGridSource.indexOf("const homeHeader"),
+    );
+    const loadingBranch = nodeGridSource.slice(
+      nodeGridSource.indexOf("!themeSettings.isReady || !storeHydrated"),
+      nodeGridSource.indexOf("const homeHeader"),
+    );
+    expect(loadingBranch).not.toContain("<HomeBrand");
+    expect(loadingBranch).not.toContain("<Spinner");
+    expect(homeSource).toContain("const homeReady = themeSettings.isReady && storeHydrated");
+    expect(homeSource).toContain("{homeReady && <FloatingControls");
+  });
+
+  it("keeps the header brand a link home in every page", () => {
+    expect(appShellSource).toMatch(/<Link[\s\S]{0,120}to="\/"[\s\S]{0,120}mao-nav-brand-left/);
+    expect(appShellSource).toContain("<SiteLogo />");
+    expect(appShellSource).toContain("pendingHomeScrollRef");
+    expect(appShellSource).toContain("window.scrollTo({ top: 0");
+    expect(appShellSource).toContain("prefers-reduced-motion: reduce");
+    expect(homeCss).toContain(".mao-nav-brand-left:hover");
+  });
+
+  it("keeps access and initial home hydration behind one shell-owned spinner", () => {
+    expect(appShellSource).toContain("useNodeStoreStatus(canHydrateHome)");
+    expect(appShellSource).toContain("isCheckingAccess || isCheckingHomeData");
+    expect(appShellSource).toContain("isCheckingShell ?");
+    expect(routerSource).toContain('import { Home } from "@/pages/Home"');
+    expect(routerSource).not.toMatch(/const Home\s*=\s*lazy/);
+    expect(routerSource).toContain("element: <Home />");
+  });
+});
