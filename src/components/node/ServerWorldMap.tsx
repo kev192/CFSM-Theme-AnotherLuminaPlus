@@ -3,11 +3,12 @@ import {
   WORLD_CITIES,
   WORLD_CITY_SEARCH,
   WORLD_COUNTRY_MAP,
+  CITY_NAME_EN,
   type WorldCitySearch,
 } from "@/utils/worldMapData";
 import { getCountryCodeFromRegion } from "@/utils/geo";
 import type { HomeNodeSummary } from "@/services/wsStore";
-import { t } from "@/i18n";
+import { t, useLang, type Lang } from "@/i18n";
 import { useAppearance } from "@/hooks/useAppearance";
 import worldMapSvg from "@/assets/world-map.svg";
 
@@ -68,7 +69,8 @@ function intersects(
 /** 把节点匹配到城市，并计算不重叠的标签位置。 */
 function buildPlacedNodes(
   nodes: HomeNodeSummary[],
-  nameByUuid?: Map<string, string>,
+  nameByUuid: Map<string, string> | undefined,
+  lang: Lang,
 ): PlacedNode[] {
   // 1. 按城市聚合
   const byCode = new Map<
@@ -141,7 +143,9 @@ function buildPlacedNodes(
     const city = WORLD_CITIES[code];
     if (!city) continue;
     const searchItem = WORLD_CITY_SEARCH.find((s) => s.code === code);
-    const { w: boxW, h: boxH } = estimateTextSize(city.name);
+    const cityName =
+      lang === "en" ? CITY_NAME_EN[code] ?? city.name : city.name;
+    const { w: boxW, h: boxH } = estimateTextSize(cityName);
 
     // 初始标签位置：按 pos 方向偏移
     let labelX = city.x;
@@ -200,7 +204,7 @@ function buildPlacedNodes(
       labelY: Math.max(44 + boxH / 2, Math.min(MAP_H - boxH / 2 - 8, labelY)),
       boxW,
       boxH,
-      name: city.name,
+      name: cityName,
       servers,
       online,
       total: servers.length,
@@ -218,8 +222,12 @@ export function ServerWorldMap({
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const appearance = useAppearance();
   const isDark = appearance === "dark";
+  const lang = useLang();
 
-  const placed = useMemo(() => buildPlacedNodes(nodes, nameByUuid), [nodes, nameByUuid]);
+  const placed = useMemo(
+    () => buildPlacedNodes(nodes, nameByUuid, lang),
+    [nodes, nameByUuid, lang],
+  );
   const onlineCount = nodes.filter((n) => n.online === true).length;
   const regionCount = placed.length;
 
