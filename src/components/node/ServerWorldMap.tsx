@@ -300,7 +300,7 @@ export function ServerWorldMap({
             )}
           </svg>
 
-          {/* 城市标记点 + 标签 */}
+          {/* 城市标记点 + 标签 + 悬浮详情 */}
           <div className="absolute inset-0 w-full h-full pointer-events-none">
             {placed.map((e) => {
               const px = (e.x / MAP_W) * 100;
@@ -308,11 +308,14 @@ export function ServerWorldMap({
               const lx = (e.labelX / MAP_W) * 100;
               const ly = (e.labelY / MAP_H) * 100;
               const isActive = activeKey === e.key;
+              // 悬浮详情在定位点左侧还是右侧：点位靠右（>62%）时放左边，避免溢出。
+              const tipOnLeft = px > 62;
+              const offlineCount = e.total - e.online;
               return (
                 <div key={e.key}>
                   {/* 定位点 */}
                   <div
-                    className="absolute group z-10 pointer-events-auto"
+                    className="absolute group z-20 pointer-events-auto"
                     style={{
                       left: `${px}%`,
                       top: `${py}%`,
@@ -348,6 +351,86 @@ export function ServerWorldMap({
                         style={{ background: isDark ? "#facc15" : "#d97706" }}
                       />
                     </div>
+
+                    {/* 悬浮详情浮层 */}
+                    {isActive && (
+                      <div
+                        className="absolute top-1/2 -translate-y-1/2 z-30 pointer-events-auto w-max max-w-[260px]"
+                        style={tipOnLeft ? { right: "calc(100% + 14px)" } : { left: "calc(100% + 14px)" }}
+                        onClick={(ev) => ev.stopPropagation()}
+                      >
+                        <div
+                          className="rounded-xl px-3 py-2.5 shadow-lg"
+                          style={{
+                            background: isDark ? "rgba(15, 23, 42, 0.96)" : "rgba(255,255,255,0.98)",
+                            border: isDark
+                              ? "1px solid rgba(255,255,255,0.14)"
+                              : "1px solid rgba(24,24,27,0.12)",
+                            color: isDark ? "rgba(255,255,255,0.9)" : "var(--text-primary)",
+                            boxShadow: isDark
+                              ? "0 12px 32px -8px rgba(0,0,0,0.8)"
+                              : "0 12px 28px -10px rgba(24,24,27,0.25)",
+                          }}
+                        >
+                          {/* 头部：城市 + 总数/在线统计 */}
+                          <div className="flex items-center justify-between gap-3 mb-1.5">
+                            <span className="text-[13px] font-bold whitespace-nowrap">
+                              {e.name}
+                            </span>
+                            <span
+                              className="text-[11px] font-mono whitespace-nowrap"
+                              style={{ color: isDark ? "rgba(255,255,255,0.6)" : "var(--text-tertiary)" }}
+                            >
+                              {e.total} {t("台")} · {e.online} {t("在线")}
+                              {offlineCount > 0 && (
+                                <span style={{ color: isDark ? "#f87171" : "#dc2626" }}>
+                                  {" / "}
+                                  {offlineCount} {t("离线")}
+                                </span>
+                              )}
+                            </span>
+                          </div>
+                          {/* 设备列表 */}
+                          <div className="flex flex-col gap-1 max-h-[220px] overflow-y-auto">
+                            {e.servers.map((s) => {
+                              const isOnline = s.node.online === true;
+                              return (
+                                <div
+                                  key={s.node.uuid}
+                                  className="flex items-center gap-2 text-[12px] leading-5 whitespace-nowrap"
+                                >
+                                  <span
+                                    className="w-1.5 h-1.5 rounded-full shrink-0"
+                                    style={{
+                                      background: isOnline
+                                        ? "#22c55e"
+                                        : isDark
+                                          ? "#f87171"
+                                          : "#dc2626",
+                                      boxShadow: isOnline ? "0 0 5px rgba(34,197,94,0.7)" : "none",
+                                    }}
+                                  />
+                                  <span
+                                    className="truncate"
+                                    style={{
+                                      color: isOnline
+                                        ? isDark
+                                          ? "rgba(255,255,255,0.88)"
+                                          : "var(--text-primary)"
+                                        : isDark
+                                          ? "rgba(255,255,255,0.45)"
+                                          : "var(--text-tertiary)",
+                                    }}
+                                  >
+                                    {s.displayName}
+                                  </span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* 标签 */}

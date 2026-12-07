@@ -32,11 +32,16 @@ describe("resolvePriceVisibility", () => {
     expect(resolvePriceVisibility(false, true, null) ? rawPrice : null).toBe(rawPrice);
   });
 
-  it("hides prices for everyone (including the owner) when the backend show_price flag is off", () => {
-    // 主程序后台「显示价格」关掉：连站长也看不到，压过登录态、公开开关和临时覆盖。
+  it("hides prices when the backend show_price flag is off, but lets the owner temporarily reveal them", () => {
+    // 主程序后台「显示价格」关掉：默认态对所有访客（含站长）都隐藏。
     expect(resolvePriceVisibility(true, true, null, false)).toBe(false);
-    expect(resolvePriceVisibility(true, false, "visible", false)).toBe(false);
     expect(resolvePriceVisibility(false, true, null, false)).toBe(false);
+    // 站长点「临时显示价格」按钮（override=visible）能临时压过后台关闭。
+    expect(resolvePriceVisibility(true, false, "visible", false)).toBe(true);
+    // 但访客即使 override=visible 也不能看（公开资产关）。
+    expect(resolvePriceVisibility(false, false, "visible", false)).toBe(false);
+    // 站长点「临时隐藏」仍隐藏。
+    expect(resolvePriceVisibility(true, true, "hidden", false)).toBe(false);
     // 默认 show_price=true 时行为不变。
     expect(resolvePriceVisibility(true, true, null)).toBe(true);
   });

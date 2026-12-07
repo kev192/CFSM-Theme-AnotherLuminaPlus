@@ -15,10 +15,13 @@ export function resolvePriceVisibility(
   override: PriceVisibilityOverride,
   showPrice = true,
 ): boolean {
-  // 主程序后台「显示价格」关掉时，对所有访客（含站长）彻底隐藏价格，压过其余所有设置。
+  // 「临时显示价格」按钮（override === "visible"）是站长主动要求临时展开的明确意图，
+  // 要能压过后台「显示价格」的全局关闭（否则按钮点了没反应）；访客永远不能借它偷看价格。
+  if (override === "visible") return loggedIn || showPriceForGuests;
+
+  // 主程序后台「显示价格」关掉时，其余所有情况（含默认态、临时隐藏）都彻底隐藏价格。
   if (!showPrice) return false;
   if (override === "hidden") return false;
-  if (override === "visible") return loggedIn || showPriceForGuests;
 
   // 默认状态（未设置临时覆盖）：登录站长始终看得到；访客按「公开资产」开关。
   // SAO 原本对站长也默认隐藏、要在快捷栏里临时展开 —— 站长登录了还看到「保密」很别扭，改成默认可见；
