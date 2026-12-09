@@ -236,6 +236,7 @@ export const EN: Record<string, string> = {
   "存在离线 ({n})": "Offline ({n})",
   "全站实时带宽评级: {label}": "Live bandwidth rating: {label}",
   "在线率": "Online",
+  "在线情况": "Online Status",
   "离线服务器": "Offline servers",
   "在线: {online} 台 ({pct}%) · 离线: {offline} 台": "Online: {online} ({pct}%) · Offline: {offline}",
   "服务器 {n}: {status}": "Server {n}: {status}",

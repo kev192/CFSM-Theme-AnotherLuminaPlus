@@ -464,20 +464,17 @@ function HomeOverviewCards({
             <div className="mao-stat-head">
               <div className="mao-stat-title-wrap">
                 <StatMetricIcon metric="connections" icon={Activity} />
-                <span className="mao-stat-label">{t("在线率")}</span>
+                <span className="mao-stat-label">{t("在线情况")}</span>
               </div>
             </div>
-            <div className="mao-stat-value text-(--status-online)">
-              {onlinePct.toFixed(0)} <span className="mao-stat-unit">%</span>
+            <div className="mao-stat-value">
+              <span className="font-bold text-(--status-online)">{overview.onlineNodes}</span>
+              <span className="mao-stat-slash-total">/{overview.totalNodes}</span>{" "}
+              <span className="mao-stat-unit">{t("在线")}</span>
             </div>
             <div className="mao-stat-footer">
               <span className="mao-stat-caption">
-                <span className="font-bold text-[13px] text-(--status-online)">
-                  {overview.onlineNodes}/
-                </span>
-                <span className="font-normal">
-                  {overview.totalNodes} {t("在线")}
-                </span>
+                {onlinePct.toFixed(0)}% {t("在线率")}
               </span>
             </div>
           </div>
@@ -487,7 +484,7 @@ function HomeOverviewCards({
             <div className="mao-stat-head">
               <div className="mao-stat-title-wrap">
                 <StatMetricIcon metric="traffic" icon={Network} />
-                <span className="mao-stat-label">{t("实时总带宽")}</span>
+                <span className="mao-stat-label">{t("实时带宽")}</span>
               </div>
             </div>
             <div className="mao-stat-value">
