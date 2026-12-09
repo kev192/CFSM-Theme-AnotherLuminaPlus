@@ -617,6 +617,14 @@
   color: var(--text-tertiary);
 }
 
+.mao-stat-value-sep {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  margin: 0 6px;
+  opacity: 0.6;
+}
+
 .mao-stat-footer {
   display: flex;
   align-items: center;

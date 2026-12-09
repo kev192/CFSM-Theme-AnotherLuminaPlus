@@ -396,7 +396,10 @@ function HomeOverviewCards({
                 onClick={loggedIn ? handleStartEdit : undefined}
                 title={loggedIn ? t("点击快速修改管理员昵称") : undefined}
               >
-                <DiaTextReveal text={username || "Guest"} />
+                <DiaTextReveal
+                  text={username || "Guest"}
+                  colors={["#52525b", "#a1a1aa", "#52525b", "#71717a", "#3f3f46"]}
+                />
                 {loggedIn && (
                   <Pencil
                     size={13}
@@ -432,22 +435,6 @@ function HomeOverviewCards({
             </div>
 
             <div className="mao-cluster-mini-summary flex flex-col gap-2 text-xs text-(--text-secondary) w-full">
-              <div className="flex items-center justify-between gap-3 flex-wrap">
-                <div className="flex items-center gap-1.5">
-                  <Activity size={13} className="text-(--text-primary)" />
-                  <span className="font-bold text-sm text-(--text-primary)">
-                    {onlinePct.toFixed(0)}%
-                  </span>
-                  <span>{t("在线率")}</span>
-                </div>
-                <div className="flex items-center gap-2 pl-2 border-l border-black/10 dark:border-white/10 text-[11px]">
-                  <span className="font-bold text-(--text-primary)">
-                    {overview.onlineNodes}/{overview.totalNodes} {t("在线")}
-                  </span>
-                  <span className="text-(--traffic-up)">↑ {formatByteRateLabel(overview.netUp)}</span>
-                  <span className="text-(--traffic-down)">↓ {formatByteRateLabel(overview.netDown)}</span>
-                </div>
-              </div>
               <div className="mao-node-blocks is-compact" role="presentation">
                 {overview.totalNodes > 0 ? (
                   Array.from({ length: overview.totalNodes }, (_, i) => {
@@ -480,12 +467,17 @@ function HomeOverviewCards({
                 <span className="mao-stat-label">{t("在线率")}</span>
               </div>
             </div>
-            <div className="mao-stat-value">
+            <div className="mao-stat-value text-(--status-online)">
               {onlinePct.toFixed(0)} <span className="mao-stat-unit">%</span>
             </div>
             <div className="mao-stat-footer">
               <span className="mao-stat-caption">
-                {t("{online}/{total} 在线", { online: overview.onlineNodes, total: overview.totalNodes })}
+                <span className="font-bold text-[13px] text-(--status-online)">
+                  {overview.onlineNodes}/
+                </span>
+                <span className="font-normal">
+                  {overview.totalNodes} {t("在线")}
+                </span>
               </span>
             </div>
           </div>
@@ -500,10 +492,13 @@ function HomeOverviewCards({
             </div>
             <div className="mao-stat-value">
               <span className="text-(--traffic-up)">↑ {formatByteRateLabel(overview.netUp)}</span>
+              <span className="mao-stat-value-sep">·</span>
+              <span className="text-(--traffic-down)">↓ {formatByteRateLabel(overview.netDown)}</span>
             </div>
             <div className="mao-stat-footer">
-              <span className="mao-stat-caption">
-                <span className="text-(--traffic-down)">↓ {formatByteRateLabel(overview.netDown)}</span>
+              <span className="mao-stat-caption flex items-center gap-2">
+                <span className="text-(--traffic-up)">{t("上行")}</span>
+                <span className="text-(--traffic-down)">{t("下行")}</span>
               </span>
             </div>
           </div>
