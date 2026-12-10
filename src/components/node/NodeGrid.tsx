@@ -484,7 +484,7 @@ function HomeOverviewCards({
             <div className="mao-stat-head">
               <div className="mao-stat-title-wrap">
                 <StatMetricIcon metric="traffic" icon={Network} />
-                <span className="mao-stat-label">{t("实时带宽")}</span>
+                <span className="mao-stat-label">{t("实时总带宽")}</span>
               </div>
             </div>
             <div className="mao-stat-value mao-stat-value-bandwidth">
