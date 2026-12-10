@@ -487,7 +487,7 @@ function HomeOverviewCards({
                 <span className="mao-stat-label">{t("实时带宽")}</span>
               </div>
             </div>
-            <div className="mao-stat-value">
+            <div className="mao-stat-value mao-stat-value-bandwidth">
               <span className="text-(--traffic-up)">↑ {formatByteRateLabel(overview.netUp)}</span>
               <span className="mao-stat-value-sep">·</span>
               <span className="text-(--traffic-down)">↓ {formatByteRateLabel(overview.netDown)}</span>

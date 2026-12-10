@@ -625,6 +625,25 @@
   opacity: 0.6;
 }
 
+/* 带宽卡片数值：上下行两段文本较长，窄屏下换行显示并适当缩小字号，避免撑大卡片 */
+.mao-stat-value-bandwidth {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+  row-gap: 2px;
+}
+
+@media (max-width: 768px) {
+  .mao-stat-value-bandwidth {
+    font-size: 15px;
+  }
+  .mao-stat-value-bandwidth .mao-stat-value-sep {
+    font-size: 13px;
+    margin: 0 2px;
+  }
+}
+
 .mao-stat-footer {
   display: flex;
   align-items: center;
