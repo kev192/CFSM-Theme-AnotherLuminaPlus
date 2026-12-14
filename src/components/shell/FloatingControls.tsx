@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "re
 import type { LucideIcon } from "lucide-react";
 import {
   AlertTriangle,
+  CalendarClock,
   ChevronLeft,
   Ellipsis,
   Eye,
@@ -25,6 +26,7 @@ import { useNodeStoreStatus } from "@/hooks/useNode";
 import { useAuth } from "@/hooks/useAuth";
 import { useThemeSettings } from "@/hooks/useThemeSettings";
 import { usePriceVisibility } from "@/hooks/usePriceVisibility";
+import { useExpireVisibility } from "@/hooks/useExpireVisibility";
 import { useSideColumn } from "@/hooks/useSideColumn";
 import {
   COLUMN_CIRCLE_SLOT,
@@ -100,6 +102,7 @@ export function FloatingControls({
   const { data: me } = useAuth();
   const themeSettings = useThemeSettings();
   const { isPriceVisible, togglePriceVisibility } = usePriceVisibility();
+  const { isExpireVisible, toggleExpireVisibility } = useExpireVisibility();
   const { failureStreak } = useNodeStoreStatus();
   const lang = useLang();
   // iPhone Duo 主屏幕 App：快捷按钮竖排放进透明侧栏，不挡内容，所以始终展开、没有收起按钮
@@ -129,6 +132,7 @@ export function FloatingControls({
   const showThemeManage = loggedIn;
   const showColorPicker = loggedIn;
   const showPriceToggle = loggedIn;
+  const showExpireToggle = loggedIn;
   const showSyncWarning = failureStreak >= 2;
   const showBack = inSideColumn && Boolean(backTo);
   const hiddenTabIndex = collapsed ? -1 : undefined;
@@ -178,6 +182,18 @@ export function FloatingControls({
         active: !isPriceVisible,
         pressed: !isPriceVisible,
         onSelect: togglePriceVisibility,
+      });
+    }
+    if (homeActions && showExpireToggle) {
+      actions.push({
+        key: "expire",
+        priority: 2.5,
+        icon: isExpireVisible ? CalendarClock : CalendarClock,
+        label: isExpireVisible ? t("隐藏到期时间") : t("显示到期时间"),
+        title: isExpireVisible ? t("临时隐藏到期时间") : t("临时显示到期时间"),
+        active: !isExpireVisible,
+        pressed: !isExpireVisible,
+        onSelect: toggleExpireVisibility,
       });
     }
     if (showColorPicker) {

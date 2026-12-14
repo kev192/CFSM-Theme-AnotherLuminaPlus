@@ -13,6 +13,7 @@ import {
 } from "@/hooks/usePingOverview";
 import { useThemeSettings } from "@/hooks/useThemeSettings";
 import { usePriceVisibility } from "@/hooks/usePriceVisibility";
+import { useExpireVisibility } from "@/hooks/useExpireVisibility";
 import { carrierTaskName } from "@/services/cfsm/mappers";
 import { useCarrierNames, useLatencyWindowMs } from "@/hooks/usePublicConfig";
 import type { HomepagePingDisplayLine, HomepagePingLine } from "@/types/cfsm";
@@ -72,6 +73,7 @@ export function useNodeCardModel(
     pingLossColors,
   } = useThemeSettings();
   const { isPriceVisible } = usePriceVisibility();
+  const { isExpireVisible } = useExpireVisibility();
   // 主程序后台「显示选项」里的全局开关：show_expire 关掉时隐藏到期时间（对所有人含站长）。
   const { showExpire } = useSysConfigFlags();
   // 后端关掉「输出首页详细 ping/loss」时那三条线一条数据都没有，直接回退单线路，
@@ -209,8 +211,9 @@ export function useNodeCardModel(
       footerTags: fallbackFooterTags,
       compactFooterTags,
       subtitle: joinDisplayParts(subtitleParts),
-      // 主程序后台「显示到期时间」关掉时，到期字段置空（渲染层据此隐藏「到期」项）。
-      expire: showExpire ? formatExpireDays(meta.expired_at, now) : null,
+      // 主程序后台「显示到期时间」关掉时，到期字段置空（渲染层据此隐藏「到期」项）；
+      // 管理员可通过右上角「临时显示到期时间」压过后台关闭。
+      expire: isExpireVisible ? formatExpireDays(meta.expired_at, now) : null,
       expireColor: getExpireTextColor(meta.expired_at, now),
       // 「卡片显示价格」只作用于大卡片（NodeCard 自己收敛）；小卡片等布局照旧显示，
       // 未填价格显示「免费」。
@@ -223,7 +226,7 @@ export function useNodeCardModel(
       showExpire,
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps -- 里面的文案按界面语言生成，切语言要重算
-  }, [meta, now, showCardGroup, showCardPrice, isPriceVisible, showExpire, lang]);
+  }, [meta, now, showCardGroup, showCardPrice, isPriceVisible, isExpireVisible, showExpire, lang]);
 
   // ping 派生的颜色只在 ping item 变化时才变。
   const pingModel = useMemo(
