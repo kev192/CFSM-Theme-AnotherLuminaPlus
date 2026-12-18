@@ -399,7 +399,10 @@
   .mao-stat-grid,
   .mao-stat-grid[data-cards] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
+    /* 清除桌面端 repeat(2, 1fr) 的固定两行，改由 auto-rows 统一所有行高 */
+    grid-template-rows: none;
+    /* 手机端所有行等高：带宽卡片数值换行后第一行仍与第二行严格对齐 */
+    grid-auto-rows: 1fr;
     gap: 8px;
   }
 
@@ -583,6 +586,21 @@
   color: var(--text-secondary);
 }
 
+/* 手机端标题不换行：带宽等较长标题溢出省略，保证四宫格两行高度严格一致 */
+@media (max-width: 768px) {
+  .mao-stat-card .mao-stat-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .mao-stat-card .mao-stat-title-wrap {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
 .mao-stat-action {
   width: 20px;
   height: 20px;
@@ -636,11 +654,14 @@
 
 @media (max-width: 768px) {
   .mao-stat-value-bandwidth {
-    font-size: 15px;
+    font-size: 12.5px;
+    /* 手机端：上行、下行各占一行，去掉中间的点分隔符，更清晰且不产生孤立标点 */
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 1px;
   }
   .mao-stat-value-bandwidth .mao-stat-value-sep {
-    font-size: 13px;
-    margin: 0 2px;
+    display: none;
   }
 }
 
@@ -664,6 +685,43 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+/* 手机端地图卡片：压低头部标题与地图本体，让首屏能露出更多下方集群内容 */
+@media (max-width: 768px) {
+  .mao-hero-side .server-world-map-card {
+    height: auto;
+    max-height: none;
+  }
+
+  /* 头部：收紧左右内边距并缩小标题/副标题字号，让「标题 + 覆盖地区统计」在单行放下不截断 */
+  .mao-hero-side .server-world-map-head {
+    padding-left: 14px;
+    padding-right: 14px;
+    gap: 10px;
+  }
+
+  .mao-hero-side .server-world-map-title {
+    font-size: 13px;
+  }
+
+  .mao-hero-side .server-world-map-meta {
+    font-size: 11.5px;
+  }
+
+  .mao-hero-side .server-world-map-card > .relative {
+    /* 地图区容器：收窄上下内边距并限制高度，点阵图按比例缩放，整体更紧凑 */
+    padding-top: 4px;
+    padding-bottom: 6px;
+    min-height: 0;
+  }
+
+  .mao-hero-side .server-world-map-card > .relative > .relative {
+    /* 实际承载点阵图的 div（aspect-ratio 1280/621）：限高，避免在窄屏下过高 */
+    height: auto !important;
+    max-height: 148px;
+    width: 100%;
+  }
 }
 
 .mao-progress-container {

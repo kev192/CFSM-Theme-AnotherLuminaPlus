@@ -253,19 +253,22 @@ export function ServerWorldMap({
       }}
       onClick={() => setActiveKey(null)}
     >
-      <div className="flex items-center justify-between px-4 pt-3 pb-1 z-20 pointer-events-none">
-        <div className="flex items-center gap-2">
+      <div className="server-world-map-head flex items-center justify-between px-4 pt-3 pb-1 z-20 pointer-events-none gap-3">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <span
-            className="w-2.5 h-2.5 rounded-full bg-[#facc15] shadow-[0_0_8px_#facc15]"
+            className="w-2.5 h-2.5 rounded-full bg-[#facc15] shadow-[0_0_8px_#facc15] shrink-0"
           />
           <span
-            className="text-[14px] font-bold tracking-wide uppercase"
+            className="server-world-map-title text-[14px] font-bold tracking-wide uppercase whitespace-nowrap"
             style={{ color: titleColor }}
           >
             {t("全球节点分布")} ({nodes.length}{t("台")})
           </span>
         </div>
-        <div className="text-[12.5px] font-mono" style={{ color: subColor }}>
+        <div
+          className="server-world-map-meta text-[12px] font-medium whitespace-nowrap shrink-0"
+          style={{ color: subColor, fontVariantNumeric: "tabular-nums" }}
+        >
           {t("已覆盖")} {regionCount} {t("个地区")} · {onlineCount} {t("在线")}
         </div>
       </div>
