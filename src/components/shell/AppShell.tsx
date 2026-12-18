@@ -173,17 +173,17 @@ function SiteLogo() {
       <img
         src={src}
         alt=""
-        width={20}
-        height={20}
-        className="size-5 shrink-0 rounded-[4px] object-contain"
+        width={24}
+        height={24}
+        className="size-6 shrink-0 rounded-[5px] object-contain"
         onError={() => setFailed(true)}
       />
     );
   }
   return (
     <svg
-      width="20"
-      height="20"
+      width="24"
+      height="24"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
