@@ -143,7 +143,9 @@
 
   --ring: rgba(59, 130, 246, 0.35);
 
-  --canvas-glow: none;
+  --canvas-glow:
+    radial-gradient(64% 48% at 14% -6%, rgba(59, 130, 246, 0.085) 0%, transparent 72%),
+    radial-gradient(56% 44% at 86% -4%, rgba(139, 92, 246, 0.07) 0%, transparent 74%);
 }
 
 :root[data-appearance="dark"] {
@@ -268,7 +270,9 @@
 
   --ring: rgba(83, 155, 245, 0.5);
 
-  --canvas-glow: none;
+  --canvas-glow:
+    radial-gradient(64% 48% at 14% -6%, rgba(59, 130, 246, 0.12) 0%, transparent 72%),
+    radial-gradient(56% 44% at 86% -4%, rgba(14, 165, 233, 0.085) 0%, transparent 74%);
 }
 
 /* 标签配色 — Radix UI Colors 官方 30 色系独立映射 */

@@ -93,7 +93,9 @@
   width: 100%;
   /* 透明边框只占住 1px 高度，横线由 ::after 画 */
   border-bottom: 1px solid transparent;
-  background: #f4f5f7;
+  background: rgba(244, 245, 247, 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
   padding-top: env(safe-area-inset-top, 0px);
   /* 横屏刘海 / 灵动岛、iPhone Duo 侧边透明栏：站点名不钻到它们下面 */
   padding-left: var(--col-l, 0px);
@@ -116,7 +118,16 @@
 }
 
 :root[data-appearance="dark"] .mao-top-nav-bar {
-  background: #09090b;
+  background: rgba(9, 9, 11, 0.72);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mao-top-nav-bar {
+    background: #f4f5f7;
+  }
+  :root[data-appearance="dark"] .mao-top-nav-bar {
+    background: #09090b;
+  }
 }
 
 :root[data-appearance="dark"] .mao-top-nav-bar::after {
@@ -137,20 +148,27 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 22px;
-  background: var(--surface-elev, #eaecf0);
+  background: color-mix(in srgb, var(--surface-elev, #eaecf0) 76%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
   padding: clamp(14px, 1.8vw, 22px);
   margin-bottom: 28px;
-  box-shadow: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 12px 32px -12px rgba(15, 23, 42, 0.08),
+    0 2px 6px -1px rgba(15, 23, 42, 0.04);
   position: relative;
   z-index: 10;
 }
 
 :root[data-appearance="dark"] .mao-dashboard-hero {
-  background: #121214;
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.6);
+  background: rgba(18, 18, 22, 0.72);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 40px -12px rgba(0, 0, 0, 0.65);
 }
 
 @media (min-width: 1180px) {
@@ -439,32 +457,45 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
   padding: 11px 14px;
   min-height: 78px;
   height: 100%;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02);
-  transition: all 180ms ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 6px -1px rgba(15, 23, 42, 0.04),
+    0 1px 2px rgba(15, 23, 42, 0.02);
+  transition: all 180ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root[data-appearance="dark"] .mao-stat-card {
-  background: #1c1c1f;
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.25);
+  background: rgba(28, 28, 33, 0.76);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 14px -2px rgba(0, 0, 0, 0.35);
 }
 
 .mao-stat-card:hover {
-  border-color: rgba(0, 0, 0, 0.12);
-  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.06);
+  border-color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 8px 20px -6px rgba(15, 23, 42, 0.09),
+    0 2px 6px -1px rgba(15, 23, 42, 0.04);
   transform: translateY(-1px);
 }
 
 :root[data-appearance="dark"] .mao-stat-card:hover {
-  background: #27272a;
+  background: rgba(39, 39, 45, 0.88);
   border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 26px -6px rgba(0, 0, 0, 0.52);
 }
 
 /* 续费提醒卡片有浮窗打开时提升 stacking context，覆盖相邻 hover 卡片 */
@@ -2227,21 +2258,28 @@
 .mao-cluster-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 22px;
-  background: var(--surface-elev, #eaecf0);
+  background: color-mix(in srgb, var(--surface-elev, #eaecf0) 76%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
   padding: clamp(12px, 1.6vw, 18px);
   margin-bottom: 8px;
-  box-shadow: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 12px 32px -12px rgba(15, 23, 42, 0.08),
+    0 2px 6px -1px rgba(15, 23, 42, 0.04);
   position: relative;
   z-index: 1;
   gap: 10px;
 }
 
 :root[data-appearance="dark"] .mao-cluster-card {
-  background: #121214;
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.6);
+  background: rgba(18, 18, 22, 0.72);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 40px -12px rgba(0, 0, 0, 0.65);
 }
 
 /* 下层服务器集群板块标题（顶部徽章与右侧操作按钮并排） */
@@ -3440,16 +3478,21 @@
   align-items: center;
   gap: 3px;
   overflow-x: auto;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 12px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   padding: 3px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px -2px rgba(15, 23, 42, 0.05);
 }
 
 :root[data-appearance="dark"] .home-group-tabs {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .home-group-tabs button {
@@ -3510,13 +3553,18 @@
   left: 0;
   z-index: -1;
   border-radius: 9px;
-  background: #f3f4f6;
+  background: #ffffff;
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.08),
+    0 0 0 0.5px rgba(0, 0, 0, 0.04);
   pointer-events: none;
 }
 
 :root[data-appearance="dark"] .home-group-tabs-indicator {
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.38);
 }
 
 .home-group-tabs-indicator.is-animated {
@@ -3626,33 +3674,41 @@
   gap: 6px;
   min-height: 28px;
   padding: 0 10px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 999px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   color: var(--text-secondary);
   font-size: 11.5px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 3px rgba(15, 23, 42, 0.04);
   transition: all 160ms ease;
 }
 
 :root[data-appearance="dark"] .home-region-chip {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .home-region-chip:hover {
   color: var(--text-primary);
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 10px -2px rgba(15, 23, 42, 0.08);
 }
 
 :root[data-appearance="dark"] .home-region-chip:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
   color: var(--text-primary);
 }
 
@@ -3775,21 +3831,26 @@
   gap: 6px;
   height: 34px;
   padding: 0 12px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 10px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.74);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px -2px rgba(15, 23, 42, 0.05);
   transition: all 160ms ease;
 }
 
 :root[data-appearance="dark"] .home-sort-trigger {
-  background: color-mix(in srgb, var(--surface) 60%, var(--surface-elev) 40%);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .home-sort-trigger:hover,

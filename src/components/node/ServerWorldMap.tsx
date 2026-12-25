@@ -231,14 +231,16 @@ export function ServerWorldMap({
   const onlineCount = nodes.filter((n) => n.online === true).length;
   const regionCount = placed.length;
 
-  // 地图配色：深色沿用 tz 站的深蓝黑底 + 青色光晕；浅色改为浅色卡片 + 柔和光晕。
+  // 地图配色：深色沿用 tz 站的深蓝黑底 + 青色光晕；浅色改为浅色玻璃卡片 + 柔和光晕。
   const cardBg = isDark
-    ? "radial-gradient(circle at 50% 120%, rgba(14, 165, 233, 0.15) 0%, rgba(8, 15, 30, 0.98) 75%)"
-    : "radial-gradient(circle at 50% 120%, rgba(59, 130, 246, 0.08) 0%, var(--surface) 75%)";
-  const cardBorder = isDark ? "1px solid rgba(255,255,255,0.09)" : "1px solid var(--border)";
+    ? "radial-gradient(circle at 50% 120%, rgba(14, 165, 233, 0.18) 0%, rgba(10, 16, 30, 0.86) 75%)"
+    : "radial-gradient(circle at 50% 120%, rgba(59, 130, 246, 0.1) 0%, rgba(255, 255, 255, 0.84) 75%)";
+  const cardBorder = isDark
+    ? "1px solid rgba(255, 255, 255, 0.1)"
+    : "1px solid rgba(255, 255, 255, 0.8)";
   const cardShadow = isDark
-    ? "0 8px 32px -8px rgba(0, 0, 0, 0.75)"
-    : "0 8px 24px -12px rgba(24, 24, 27, 0.18)";
+    ? "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px -10px rgba(0, 0, 0, 0.72)"
+    : "inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 24px -10px rgba(15, 23, 42, 0.1)";
   const titleColor = isDark ? "#ffffff" : "var(--text-primary)";
   const subColor = isDark ? "rgba(255,255,255,0.6)" : "var(--text-tertiary)";
 
@@ -249,7 +251,9 @@ export function ServerWorldMap({
         background: cardBg,
         border: cardBorder,
         boxShadow: cardShadow,
-        transition: "background 0.25s ease, border-color 0.25s ease",
+        backdropFilter: "blur(14px) saturate(140%)",
+        WebkitBackdropFilter: "blur(14px) saturate(140%)",
+        transition: "background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
       }}
       onClick={() => setActiveKey(null)}
     >
@@ -373,14 +377,16 @@ export function ServerWorldMap({
                         <div
                           className="rounded-xl px-3 py-2.5 shadow-lg"
                           style={{
-                            background: isDark ? "rgba(15, 23, 42, 0.96)" : "rgba(255,255,255,0.98)",
+                            background: isDark ? "rgba(15, 23, 42, 0.82)" : "rgba(255, 255, 255, 0.88)",
+                            backdropFilter: "blur(16px) saturate(180%)",
+                            WebkitBackdropFilter: "blur(16px) saturate(180%)",
                             border: isDark
-                              ? "1px solid rgba(255,255,255,0.14)"
-                              : "1px solid rgba(24,24,27,0.12)",
-                            color: isDark ? "rgba(255,255,255,0.9)" : "var(--text-primary)",
+                              ? "1px solid rgba(255, 255, 255, 0.14)"
+                              : "1px solid rgba(255, 255, 255, 0.9)",
+                            color: isDark ? "rgba(255,255,255,0.92)" : "var(--text-primary)",
                             boxShadow: isDark
-                              ? "0 12px 32px -8px rgba(0,0,0,0.8)"
-                              : "0 12px 28px -10px rgba(24,24,27,0.25)",
+                              ? "inset 0 1px 0 rgba(255,255,255,0.1), 0 16px 36px -8px rgba(0,0,0,0.75)"
+                              : "inset 0 1px 0 #ffffff, 0 14px 32px -10px rgba(15, 23, 42, 0.18)",
                           }}
                         >
                           {/* 头部：城市 + 总数/在线统计 */}
@@ -454,16 +460,18 @@ export function ServerWorldMap({
                     }}
                   >
                     <div
-                      className="px-2 py-0.5 rounded text-[11px] font-medium whitespace-nowrap"
+                      className="px-2 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap"
                       style={{
-                        background: isDark ? "rgba(0,0,0,0.45)" : "rgba(255,255,255,0.82)",
+                        background: isDark ? "rgba(15, 23, 42, 0.62)" : "rgba(255, 255, 255, 0.78)",
+                        backdropFilter: "blur(8px) saturate(150%)",
+                        WebkitBackdropFilter: "blur(8px) saturate(150%)",
                         border: isDark
-                          ? "1px solid rgba(255,255,255,0.12)"
-                          : "1px solid rgba(24,24,27,0.1)",
-                        color: isDark ? "rgba(255,255,255,0.85)" : "var(--text-primary)",
+                          ? "1px solid rgba(255, 255, 255, 0.14)"
+                          : "1px solid rgba(255, 255, 255, 0.85)",
+                        color: isDark ? "rgba(255,255,255,0.9)" : "var(--text-primary)",
                         boxShadow: isDark
-                          ? "none"
-                          : "0 1px 3px rgba(24,24,27,0.12)",
+                          ? "inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 8px rgba(0,0,0,0.35)"
+                          : "inset 0 1px 0 #ffffff, 0 2px 6px rgba(15, 23, 42, 0.1)",
                       }}
                     >
                       {e.name}
