@@ -26,6 +26,7 @@ export function MetricBar({
 }: MetricBarProps) {
   const clamped = Math.max(0, Math.min(1, fraction));
   const activeSegments = clamped * METRIC_SEGMENT_COUNT;
+  const highLoadLevel = clamped >= 0.9 ? "critical" : clamped >= 0.85 ? "warn" : undefined;
 
   // 除非填充比例或配色真正变化,否则跨渲染保持稳定,这样 CanvasStrip 的重绘 effect
   // 不会在父组件每个 metrics tick 都触发。
@@ -61,13 +62,13 @@ export function MetricBar({
   );
 
   return (
-    <div className="metric-item">
+    <div className="metric-item" data-high-load={highLoadLevel}>
       <div className="flex justify-between items-center gap-3 min-w-0">
         <div className="flex items-center gap-1.5 text-(--text-secondary) flex-shrink-0">
           <span>{icon}</span>
           <span className="text-[11px] font-medium tracking-[0.02em]">{label}</span>
         </div>
-        <div className="tabular text-[13px] text-(--text-primary) whitespace-nowrap overflow-hidden text-ellipsis max-w-full text-right">
+        <div className="metric-item-value tabular text-[13px] text-(--text-primary) whitespace-nowrap overflow-hidden text-ellipsis max-w-full text-right transition-colors duration-200">
           <span className="font-semibold">{valueText}</span>
           {unit && (
             <span className="ml-[1px] text-[11px] text-(--text-tertiary)">{unit}</span>

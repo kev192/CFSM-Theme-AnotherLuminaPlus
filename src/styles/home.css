@@ -297,7 +297,9 @@
   display: inline-grid;
   place-items: start;
   width: max-content;
+  max-width: 100%;
   white-space: nowrap;
+  overflow: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transform: translateZ(0);

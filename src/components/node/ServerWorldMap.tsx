@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   WORLD_CITIES,
   WORLD_CITY_SEARCH,
@@ -10,6 +11,7 @@ import { getCountryCodeFromRegion } from "@/utils/geo";
 import type { HomeNodeSummary } from "@/services/wsStore";
 import { t, useLang, type Lang } from "@/i18n";
 import { useAppearance } from "@/hooks/useAppearance";
+import { nodeDetailPath } from "./useNodeDetailClick";
 import worldMapSvg from "@/assets/world-map.svg";
 
 const MAP_W = 1280;
@@ -220,6 +222,7 @@ export function ServerWorldMap({
   className = "",
 }: ServerWorldMapProps) {
   const [activeKey, setActiveKey] = useState<string | null>(null);
+  const navigate = useNavigate();
   const appearance = useAppearance();
   const isDark = appearance === "dark";
   const lang = useLang();
@@ -408,13 +411,19 @@ export function ServerWorldMap({
                             </span>
                           </div>
                           {/* 设备列表 */}
-                          <div className="flex flex-col gap-1 max-h-[220px] overflow-y-auto">
+                          <div className="flex flex-col gap-0.5 max-h-[220px] overflow-y-auto -mx-1">
                             {e.servers.map((s) => {
                               const isOnline = s.node.online === true;
                               return (
-                                <div
+                                <button
                                   key={s.node.uuid}
-                                  className="flex items-center gap-2 text-[12px] leading-5 whitespace-nowrap"
+                                  type="button"
+                                  className="flex items-center gap-2 text-[12px] leading-5 whitespace-nowrap w-full text-left px-1.5 py-0.5 rounded-md transition-colors hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
+                                  onClick={(ev) => {
+                                    ev.stopPropagation();
+                                    setActiveKey(null);
+                                    navigate(nodeDetailPath(s.node.uuid));
+                                  }}
                                 >
                                   <span
                                     className="w-1.5 h-1.5 rounded-full shrink-0"
@@ -441,7 +450,7 @@ export function ServerWorldMap({
                                   >
                                     {s.displayName}
                                   </span>
-                                </div>
+                                </button>
                               );
                             })}
                           </div>
@@ -450,28 +459,42 @@ export function ServerWorldMap({
                     )}
                   </div>
 
-                  {/* 标签 */}
+                  {/* 标签（支持直接点击/悬停展开详情） */}
                   <div
-                    className="absolute z-10 pointer-events-none"
+                    className="absolute z-10 pointer-events-auto cursor-pointer"
                     style={{
                       left: `${lx}%`,
                       top: `${ly}%`,
                       transform: "translate(-50%, -50%)",
                     }}
+                    onClick={(ev) => {
+                      ev.stopPropagation();
+                      setActiveKey(isActive ? null : e.key);
+                    }}
+                    onMouseEnter={() => setActiveKey(e.key)}
+                    onMouseLeave={() => setActiveKey(null)}
                   >
                     <div
-                      className="px-2 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap"
+                      className="px-2 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap transition-all duration-150"
                       style={{
                         background: isDark ? "rgba(15, 23, 42, 0.62)" : "rgba(255, 255, 255, 0.78)",
                         backdropFilter: "blur(8px) saturate(150%)",
                         WebkitBackdropFilter: "blur(8px) saturate(150%)",
-                        border: isDark
-                          ? "1px solid rgba(255, 255, 255, 0.14)"
-                          : "1px solid rgba(255, 255, 255, 0.85)",
+                        border: isActive
+                          ? isDark
+                            ? "1px solid rgba(250, 204, 21, 0.55)"
+                            : "1px solid rgba(59, 130, 246, 0.45)"
+                          : isDark
+                            ? "1px solid rgba(255, 255, 255, 0.14)"
+                            : "1px solid rgba(255, 255, 255, 0.85)",
                         color: isDark ? "rgba(255,255,255,0.9)" : "var(--text-primary)",
-                        boxShadow: isDark
-                          ? "inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 8px rgba(0,0,0,0.35)"
-                          : "inset 0 1px 0 #ffffff, 0 2px 6px rgba(15, 23, 42, 0.1)",
+                        boxShadow: isActive
+                          ? isDark
+                            ? "inset 0 1px 0 rgba(255,255,255,0.14), 0 0 12px rgba(250, 204, 21, 0.25)"
+                            : "inset 0 1px 0 #ffffff, 0 4px 12px rgba(59, 130, 246, 0.18)"
+                          : isDark
+                            ? "inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 8px rgba(0,0,0,0.35)"
+                            : "inset 0 1px 0 #ffffff, 0 2px 6px rgba(15, 23, 42, 0.1)",
                       }}
                     >
                       {e.name}

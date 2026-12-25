@@ -236,6 +236,16 @@
   min-width: 0;
 }
 
+.metric-item[data-high-load="warn"] .metric-item-value {
+  color: var(--status-warning);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--status-warning) 28%, transparent);
+}
+
+.metric-item[data-high-load="critical"] .metric-item-value {
+  color: var(--status-error);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--status-error) 34%, transparent);
+}
+
 .metric-detail {
   display: inline-flex;
   width: fit-content;
@@ -392,15 +402,30 @@
 }
 
 .traffic-stat-foot {
+  gap: 6px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: clamp(10.5px, 1vw, 11.5px);
 }
 
 .traffic-stat-total-label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.traffic-stat-total-label > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.traffic-stat-foot > .tabular {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-weight: 600;
 }
 
 /* 流量配额:label + 剩余在左、used/limit 在右,单行;下方为 18 个 .traffic-quota-segment

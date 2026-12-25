@@ -43,16 +43,27 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
   gap: 18px 40px;
   overflow: hidden;
-  border: 1px solid var(--hairline);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 48%, transparent);
   border-radius: 18px;
   background:
     linear-gradient(
       130deg,
-      color-mix(in srgb, var(--accent-500) 5%, transparent) 0%,
+      color-mix(in srgb, var(--accent-500) 6%, transparent) 0%,
       transparent 46%
     ),
-    var(--surface-a);
+    color-mix(in srgb, var(--surface-a) 80%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 32px -12px rgba(15, 23, 42, 0.1);
   padding: 24px 28px;
+}
+
+:root[data-appearance="dark"] .assets-hero {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 40px -12px rgba(0, 0, 0, 0.6);
 }
 
 .assets-hero-mark {
@@ -541,9 +552,20 @@
 
 .assets-table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--hairline);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 45%, transparent);
   border-radius: 16px;
-  background: var(--surface-a);
+  background: color-mix(in srgb, var(--surface-a) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 10px 28px -12px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-appearance="dark"] .assets-table-wrap {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 14px 34px -12px rgba(0, 0, 0, 0.55);
 }
 
 .assets-table {

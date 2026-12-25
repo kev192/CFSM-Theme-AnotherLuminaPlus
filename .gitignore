@@ -4,7 +4,10 @@ dist/
 # 本地预览截图与临时脚本
 /预览-*.png
 /首页预览.png
+/SAO螺旋图标.*
+/探针图标*
 scripts/shot-local.mjs
+scripts/check-live.mjs
 
 *.log
 npm-debug.log*
