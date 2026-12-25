@@ -110,11 +110,11 @@ export function AppShell() {
       <TurnstileGate />
       {/* SAO 风格顶部导航 Bar 框架 */}
       <header className="mao-top-nav-bar">
-        <div className="mx-auto flex h-14 w-full max-w-430 items-center justify-between px-3 sm:px-5 md:px-6 lg:px-8">
+        <div className="mx-auto flex h-14 sm:h-[60px] w-full max-w-430 items-center justify-between px-3 sm:px-5 md:px-6 lg:px-8">
           {/* 图标 + 站点名整块是回首页的链接：任何页面都能点，首页内再点则滚回顶部 */}
           <Link
             to="/"
-            className="mao-nav-brand-left flex items-center gap-2.5"
+            className="mao-nav-brand-left flex items-center gap-2.5 sm:gap-3"
             onClick={handleBrandClick}
           >
             <SiteLogo />
@@ -173,9 +173,9 @@ function SiteLogo() {
       <img
         src={src}
         alt=""
-        width={24}
-        height={24}
-        className="size-6 shrink-0 rounded-[5px] object-contain"
+        width={28}
+        height={28}
+        className="size-[26px] sm:size-7 shrink-0 rounded-[7px] object-contain"
         onError={() => setFailed(true)}
       />
     );
@@ -183,14 +183,14 @@ function SiteLogo() {
   // 兜底：主题自带的探针图标（开口雷达环 + 信号点 + 脉冲线），随 currentColor 适配深浅色。
   return (
     <svg
-      width="24"
-      height="24"
+      width="28"
+      height="28"
       viewBox="10 10 44 44"
       fill="none"
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="text-(--text-primary)"
+      className="size-[26px] sm:size-7 shrink-0 text-(--text-primary)"
       aria-hidden
     >
       <path d="M49.854 25.502 A19 19 0 1 1 38.498 14.146" strokeWidth="4" />

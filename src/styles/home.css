@@ -135,10 +135,11 @@
 }
 
 .mao-nav-title {
-  font-size: 17px;
-  font-weight: 750;
+  font-size: clamp(18px, 1.3vw, 20px);
+  font-weight: 780;
   color: var(--text-primary);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 /* ==========================================================================
