@@ -156,7 +156,7 @@ export function AppShell() {
 /**
  * 页头站点图标：和浏览器标签页同一个图标 —— 后端把后台「外观设置」里的站点图标写进页面的
  * `<link rel="icon">`（见后端 injectFavicon），这里直接读它。没配图标时那条链接指向后端默认的
- * /favicon.ico，同样是站点自己的图标。读不到或图片加载失败才退回 SAO 的螺旋图形。
+ * /favicon.ico，同样是站点自己的图标。读不到或图片加载失败才退回主题自带的探针图标。
  */
 function readSiteIconHref(): string | null {
   if (typeof document === "undefined") return null;
@@ -180,23 +180,22 @@ function SiteLogo() {
       />
     );
   }
+  // 兜底：主题自带的探针图标（开口雷达环 + 信号点 + 脉冲线），随 currentColor 适配深浅色。
   return (
     <svg
       width="24"
       height="24"
-      viewBox="0 0 24 24"
+      viewBox="10 10 44 44"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       className="text-(--text-primary)"
       aria-hidden
     >
-      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-      <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
-      <path d="M16.924 11.132a5 5 0 1 0 -4.056 5.792" />
-      <path d="M3 12a9 9 0 1 0 9 -9" />
+      <path d="M49.854 25.502 A19 19 0 1 1 38.498 14.146" strokeWidth="4" />
+      <circle cx="45.435" cy="18.565" r="3.4" fill="currentColor" stroke="none" />
+      <path d="M19 33 H25.5 L28.5 25 L33.5 41 L37 30.5 L39.5 33 H45" strokeWidth="3.2" />
     </svg>
   );
 }
